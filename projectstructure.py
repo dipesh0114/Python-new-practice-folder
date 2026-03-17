@@ -26,3 +26,9 @@ for path in list_of_files:
         with open(filepath,'w') as f:
             pass
         print(f"File {filename} created successfully.")
+
+'''
+there is a shortcut to create this folders and files that is installing cookiecutter package 
+and then using cd cookiecutter 
+there a code for starting the cookiecutter . 
+'''
