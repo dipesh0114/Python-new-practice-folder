@@ -15,9 +15,9 @@ class DataIngestionConfig:
 @dataclass
 class DataIngestionArtifact:
     raw_data_path:str=os.pathjoin("raw_file","data.csv")
-    train_data_path:str=os.pathjoin("artifacts","train.csv")
-    test_data_path:str=os.pathjoin("artifacts","test.csv")
-    valid_data_path:str=os.pathjoin("artifacts","valid.csv")
+    train_data_path:str=os.path.join("artifacts","train.csv")
+    test_data_path:str=os.path.join("artifacts","test.csv")
+    valid_data_path:str=os.path.join("artifacts","valid.csv")
 
 class DataIngestion:
     def __init__(self):
@@ -27,7 +27,7 @@ class DataIngestion:
     def initiate_data_ingestion(self)->DataIngestionArtifact:
         logging.info("Entered the data ingestion method or component")
         try:
-            df = pd.read_csv('notebook/datacsv')
+            df = pd.read_csv('notebook/data.csv')
             logging.info("Read the dataset as dataframe")
 
             os.makedirs(os.path.dirname(self.ingestion_config.raw_data_path), exist_ok=True)
